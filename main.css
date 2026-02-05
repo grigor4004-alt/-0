@@ -1,0 +1,264 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f5efe5;
+      font-family: 'Playfair Display', serif;
+      color: #3f2e1a;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Фон ковра на открытке */
+    .invitation-screen {
+      padding: 8vh 6vw;
+      max-width: 1000px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1.4s ease 0.5s;
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      background: 
+        /* ковёр */
+        url('https://images.unsplash.com/photo-1581092160607-7f6a0b2e8a1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center center / cover no-repeat fixed,
+        /* лёгкий оверлей для читаемости текста */
+        rgba(248, 243, 235, 0.78);
+      background-blend-mode: overlay;
+      border: 12px solid #e0d0b5;
+      border-image: 
+        linear-gradient(to right, #d9c2a8, #c9b296, #d9c2a8) 1;
+      box-shadow: 
+        inset 0 0 60px rgba(0,0,0,0.12),
+        0 0 40px rgba(139,69,19,0.15);
+    }
+
+    .invitation-screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* затемнение краёв, чтобы текст лучше читался */
+    .invitation-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(139,69,19,0.12) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* контейнер для контента поверх ковра */
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 252, 245, 0.82);
+      padding: 4rem 3.5rem;
+      border-radius: 12px;
+      max-width: 860px;
+      margin: 0 auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      border: 1px solid #d9c2a8;
+    }
+
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .heart-fall {
+      position: absolute;
+      font-size: 2.1rem;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(1440deg); opacity: 0; }
+    }
+
+    /* Конверт */
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: #f8f3eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, visibility 1s ease;
+      z-index: 100;
+      box-shadow: inset 0 0 120px rgba(139,69,19,0.12);
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope {
+      width: 420px;
+      height: 300px;
+      position: relative;
+      perspective: 1600px;
+      cursor: pointer;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+    }
+
+    .envelope-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.8s ease;
+    }
+
+    .envelope:hover .envelope-inner {
+      transform: rotateY(14deg) rotateX(10deg) scale(1.05);
+    }
+
+    .front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f0e4d2 0%, #e0d0b5 50%, #d0bfa0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #3f2e1a;
+      font-family: 'Cinzel Decorative', cursive;
+      border: 2px solid #c9b08a;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.08);
+      border-radius: 50px;
+    }
+
+    .front h1 {
+      font-size: 4.6rem;
+      letter-spacing: 8px;
+      line-height: 0.85;
+      text-shadow: 3px 3px 0 #d9c2a8, 6px 6px 0 #c0a070;
+    }
+
+    .front .subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      margin-top: 8px;
+      color: #5c4835;
+    }
+
+    .open-btn {
+      margin-top: 60px;
+      padding: 16px 50px;
+      font-size: 1.35rem;
+      background: #5c4835;
+      color: #f8f3eb;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 6px 16px rgba(92,72,53,0.4);
+    }
+
+    .open-btn:hover {
+      background: #6b523f;
+      transform: translateY(-4px);
+    }
+
+    /* Контент */
+    .number50 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(9rem, 20vw, 24rem);
+      text-align: center;
+      background: linear-gradient(90deg, #d9c2a8, #e8d9c5, #d9c2a8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 0.8;
+      margin: -20px 0 20px;
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(5rem, 14vw, 11rem);
+      text-align: center;
+      color: #4a3a2a;
+      margin-bottom: 30px;
+    }
+
+    .names {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      text-align: center;
+      color: #6b523f;
+      margin-bottom: 8vh;
+    }
+
+    .letter, .superpowers {
+      background: rgba(255, 252, 245, 0.92);
+      padding: 2.8rem 2.5rem;
+      margin-bottom: 3vh;
+      border-radius: 8px;
+      border: 1px solid #d0bfa0;
+      font-size: clamp(1.25rem, 3vw, 1.48rem);
+      line-height: 1.8;
+    }
+
+    .superpowers h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #6b523f;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .details {
+      text-align: center;
+      font-size: clamp(1.45rem, 3.6vw, 1.85rem);
+      line-height: 1.9;
+      /* margin: 8vh 0; */
+      background: rgba(255, 252, 245, 0.9);
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .p-s {
+      font-family: 'Courier Prime', monospace;
+      font-style: italic;
+      color: #6b523f;
+      text-align: center;
+      font-size: 1.25rem;
+      margin-top: 5vh;
+    }
+    
+
+
+    .img__1 {
+      width: 100px;
+    }
+    .img__2 {
+      width: 100%;;
+    }
+    .img__3 {
+      width: 100%;
+    }
+    .superpowers1 {
+      /* padding: 2px; */
+    }
+    .title2 {
+        font-size: 20px;
+    }
+    
+    @media (max-width: 680px) {
+      .content-wrapper { padding: 2.5rem 1.8rem; }
+      .letter, .superpowers { padding: 2rem 1.6rem; }
+    }
